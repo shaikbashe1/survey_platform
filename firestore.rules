@@ -1,0 +1,37 @@
+rules_version = '2';
+// All writes go through the Next.js API routes (Admin SDK, which bypasses these rules).
+// Clients get read access only, scoped by role.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function active() { return signedIn() && me().banned == false; }
+    function isAdmin() { return active() && me().role == 'admin'; }
+
+    match /users/{uid} {
+      // Own profile stays readable when banned so the app can explain the suspension.
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow write: if false;
+    }
+    match /studies/{id} {
+      allow read: if (active() && (resource.data.status == 'active' || resource.data.researcherId == request.auth.uid)) || isAdmin();
+      allow write: if false;
+    }
+    match /submissions/{id} {
+      allow read: if (active() && (resource.data.participantId == request.auth.uid || resource.data.researcherId == request.auth.uid)) || isAdmin();
+      allow write: if false;
+    }
+    match /payouts/{id} {
+      allow read: if (active() && resource.data.userId == request.auth.uid) || isAdmin();
+      allow write: if false;
+    }
+    match /transactions/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+    // studyKeys, upiIndex, payoutRefs: server only.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
