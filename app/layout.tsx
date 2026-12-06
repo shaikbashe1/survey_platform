@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import AuthProvider from "@/components/AuthProvider";
-import Header from "@/components/Header";
+import Shell from "@/components/Shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,8 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN">
       <body>
         <AuthProvider>
-          <Header />
-          <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+          <Shell>{children}</Shell>
         </AuthProvider>
       </body>
     </html>
