@@ -58,7 +58,7 @@ export default function Navbar({ profile, tab, onTab }: { profile: UserDoc; tab:
   return (
     <header className="bg-[#0A1F44] text-white">
       <div className="flex h-14 items-center gap-3 px-4">
-        <span className="flex items-center gap-2 font-bold"><ShieldCheck className="size-5 text-sky-300" /> BharatPanel</span>
+        <span className="flex items-center gap-2 font-bold"><ShieldCheck className="size-5 text-sky-300" /> Study Intro</span>
         <nav aria-label="Main" className="ml-6 hidden gap-1 md:flex">
           {TABS.map((t) => (
             <button key={t.id} aria-current={tab === t.id ? "page" : undefined} onClick={() => onTab(t.id)}

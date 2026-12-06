@@ -13,7 +13,7 @@ export default function Header() {
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4">
         <Link href="/" className="flex items-center gap-2 font-bold text-brand-900">
-          <ShieldCheck className="size-5 text-brand-600" /> BharatPanel
+          <ShieldCheck className="size-5 text-brand-600" /> Study Intro
         </Link>
         <nav className="flex items-center gap-2">
           {user ? (

@@ -1,6 +1,6 @@
-# BharatPanel
+# Study Intro
 
-Survey and AI-data platform for Indian respondents. Next.js 16 (App Router), TypeScript, Tailwind 4, Firebase Auth and Cloud Firestore, deployable on Vercel. "BharatPanel" is a placeholder name.
+Survey and AI-data platform for Indian respondents. Next.js 16 (App Router), TypeScript, Tailwind 4, Firebase Auth and Cloud Firestore, deployable on Vercel. "Study Intro" is a placeholder name.
 
 ## Structure
 
