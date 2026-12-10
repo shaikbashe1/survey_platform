@@ -4,7 +4,7 @@ import Shell from "@/components/Shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Study Intro | Verified Indian survey respondents and AI data",
+  title: "Remote Gen AI | Verified Indian survey respondents and AI data",
   description: "ID-verified Indian respondents and regional language AI data, with UPI payouts.",
 };
 
